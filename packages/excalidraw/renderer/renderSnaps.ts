@@ -5,10 +5,11 @@ import { THEME } from "@excalidraw/common";
 import type { PointSnapLine, PointerSnapLine } from "../snapping";
 import type { InteractiveCanvasAppState } from "../types";
 
-const SNAP_COLOR_LIGHT = "#ff6b6b";
-const SNAP_COLOR_DARK = "#ff0000";
+const SNAP_COLOR_LIGHT = "rgba(255, 0, 255, 0.6)";
+const SNAP_COLOR_DARK = "rgba(0, 0, 255, 0.6)";
 const SNAP_WIDTH = 1;
 const SNAP_CROSS_SIZE = 2;
+const SNAP_DASH_PATTERN = [5, 5];
 
 export const renderSnaps = (
   context: CanvasRenderingContext2D,
@@ -115,9 +116,11 @@ const drawLine = <Point extends LocalPoint | GlobalPoint>(
   context: CanvasRenderingContext2D,
 ) => {
   context.beginPath();
+  context.setLineDash(SNAP_DASH_PATTERN);
   context.lineTo(from[0], from[1]);
   context.lineTo(to[0], to[1]);
   context.stroke();
+  context.setLineDash([]);
 };
 
 const drawGapLine = <Point extends LocalPoint | GlobalPoint>(
