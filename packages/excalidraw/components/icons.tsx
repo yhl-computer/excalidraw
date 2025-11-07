@@ -97,6 +97,16 @@ export const LibraryIcon = createIcon(
   tablerIconProps,
 );
 
+// tabler-icons: layers
+export const LayerIcon = createIcon(
+  <g strokeWidth="1.25">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M12 21l-8 -6.5l8 -6.5l8 6.5l-8 6.5" />
+    <path d="M12 11l-8 -6.5l8 -6.5l8 6.5l-8 6.5" />
+  </g>,
+  tablerIconProps,
+);
+
 // tabler-icons: plus
 export const PlusIcon = createIcon(
   <svg strokeWidth="1.5">
